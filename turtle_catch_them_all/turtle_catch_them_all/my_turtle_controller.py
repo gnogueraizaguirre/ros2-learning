@@ -12,7 +12,7 @@ class MyTurtleController(Node):
         super().__init__("my_turtle_controller")
 
         # Parametres
-
+        # lol lmao
         # Variables
         self.turtles_msg_= Turtles()
         self.turtles_vector_= []
@@ -44,7 +44,7 @@ class MyTurtleController(Node):
                 target_pos_y = turtle[1]
         #self.get_logger().info(f"Min distance: {min_distance}") #Logging
 
-        # Movement Vector. This is a target, not the ideal or the real
+        # Movement Vector. This isn't real
         delta_x = target_pos_x - pose.x
         delta_y = target_pos_y - pose.y
         target_angle = math.atan2(delta_y, delta_x)
