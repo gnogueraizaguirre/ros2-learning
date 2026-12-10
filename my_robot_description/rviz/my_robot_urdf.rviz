@@ -55,6 +55,8 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        base_footprint:
+          Value: true
         base_link:
           Value: true
         caster_link:
@@ -75,17 +77,18 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
-        base_link:
-          caster_link:
-            {}
-          tower_lower_link:
-            tower_higher_link:
-              sensor_link:
-                {}
-          wheel_left_link:
-            {}
-          wheel_right_link:
-            {}
+        base_footprint:
+          base_link:
+            caster_link:
+              {}
+            tower_lower_link:
+              tower_higher_link:
+                sensor_link:
+                  {}
+            wheel_left_link:
+              {}
+            wheel_right_link:
+              {}
       Update Interval: 0
       Value: true
     - Alpha: 1
@@ -106,6 +109,10 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
+        base_footprint:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         base_link:
           Alpha: 1
           Show Axes: false
@@ -152,7 +159,7 @@ Visualization Manager:
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: base_link
+    Fixed Frame: base_footprint
     Frame Rate: 30
   Name: root
   Tools:
@@ -195,25 +202,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 1.8327592611312866
+      Distance: 2.087045431137085
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.02807655744254589
-        Y: 0.08363964408636093
-        Z: 0.052250683307647705
+        X: -0.007065770216286182
+        Y: 0.11237923055887222
+        Z: 0.15661881864070892
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.49539804458618164
+      Pitch: 0.38539838790893555
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 5.633580684661865
+      Yaw: 5.228608131408691
     Saved: ~
 Window Geometry:
   Displays:
