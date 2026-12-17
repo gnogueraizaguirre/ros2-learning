@@ -5,7 +5,7 @@
             value="$(find-pkg-share my_robot_description)/urdf/my_robot.urdf.xacro"/>
     
     <let    name="rviz_config_path"
-        value="$(find-pkg-share my_robot_description)/rviz/my_robot.rviz"/>
+        value="$(find-pkg-share my_robot_description)/rviz/my_robot_urdf.rviz"/>
     
 
         <!-- Robot State Publisher -->
@@ -22,6 +22,6 @@
     <node pkg="ros_gz_sim" exec="create" args="-topic robot_description"/>
 
         <!-- Rviz Stuff -->
-    <node pkg="joint_state_publisher" exec="joint_state_publisher_gui"/>
+    <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/>
     <node pkg="rviz2" exec="rviz2" output="screen" args="-d $(var rviz_config_path)"/>
 </launch>
