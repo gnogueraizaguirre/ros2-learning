@@ -10,7 +10,7 @@ find_package(ament_cmake REQUIRED)
 
 # For bringup files
 install(DIRECTORY
-  launch config
+  launch config rviz
   DESTINATION share/${PROJECT_NAME}/
 )
 

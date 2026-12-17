@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>Activity02_Publisher_py</name>
+  <name>activity02_publisher_py</name>
   <version>0.0.0</version>
   <description>This will publish a bunch of numbers for a cpp to count, add and publish in another topic</description>
   <maintainer email="g.nogueraizaguirre@gmail.com">gus</maintainer>

@@ -1,16 +1,27 @@
 <launch>
+
+        <!-- Variables -->
     <let    name="urdf_path"
             value="$(find-pkg-share my_robot_description)/urdf/my_robot.urdf.xacro"/>
     
+    <let    name="rviz_config_path"
+        value="$(find-pkg-share my_robot_description)/rviz/my_robot.rviz"/>
+    
+
+        <!-- Robot State Publisher -->
     <node pkg="robot_state_publisher" exec="robot_state_publisher">
         <param  name="robot_description"
                 value="$(command 'xacro $(var urdf_path)')" />
     </node>
 
-      <!-- include another launch file -->
+        <!-- This is the Gazebo Launch sequence-->
     <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
-        <arg name="gz_args" value="-r empty.sdf"/>
+        <!-- Idk why these params go this way -->
+        <arg name="gz_args" value="-r empty.sdf"/> 
     </include>
-
     <node pkg="ros_gz_sim" exec="create" args="-topic robot_description"/>
+
+        <!-- Rviz Stuff -->
+    <node pkg="joint_state_publisher" exec="joint_state_publisher_gui"/>
+    <node pkg="rviz2" exec="rviz2" output="screen" args="-d $(var rviz_config_path)"/>
 </launch>

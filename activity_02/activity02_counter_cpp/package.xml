@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>Activity02_counter_cpp</name>
+  <name>activity02_counter_cpp</name>
   <version>0.0.0</version>
   <description>This will count numbers published by the python file, add them, and publish the count to another topic</description>
   <maintainer email="g.nogueraizaguirre@gmail.com">gus</maintainer>

@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'Activity02_Publisher_py'
+package_name = 'activity02_publisher_py'
 
 setup(
     name=package_name,
@@ -25,7 +25,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'number_publisher = Activity02_Publisher_py.publisher:main'
+            'number_publisher = activity02_publisher_py.publisher:main'
         ],
     },
 )
