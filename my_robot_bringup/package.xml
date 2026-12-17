@@ -12,11 +12,7 @@
   <exec_depend>activity02_publisher_py</exec_depend>
   <exec_depend>activity02_counter_cpp</exec_depend>
   <exec_depend>turtlesim</exec_depend>
-  <exec_depend>my_robot_description</exec_depend>
-  <exec_depend>robot_state_publisher</exec_depend>
-  <exec_depend>joint_state_publisher_gui</exec_depend>
-  <exec_depend>rviz2</exec_depend>
-  <exec_depend>ros_gz_sim</exec_depend>
+
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

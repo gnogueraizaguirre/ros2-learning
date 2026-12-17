@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+        <!-- Colours -->
     <material name="blue">
         <color rgba="0 0 0.8 1"/>
     </material>
@@ -13,6 +14,18 @@
         <color rgba="0.3 0.3 0.3 1"/>
     </material>
 
+        <!-- Robot Properties -->
+    <xacro:property name="base_length" value="0.6"/>
+    <xacro:property name="base_width" value="0.4"/>
+    <xacro:property name="base_height" value="0.2"/>
+    <xacro:property name="wheel_radius" value="0.1"/>
+    <xacro:property name="wheel_width" value="0.05"/>
+    <xacro:property name="tower_height" value="0.15"/>
+    <xacro:property name="tower_width" value="0.02"/>
+
+
+        <!-- Macros for Inertia -->
+        <!-- Box -->
     <xacro:macro name="box_inertia" params="m x y z o_xyz o_rpy">
         <inertial>
             <mass value="${m}"/>
@@ -22,6 +35,8 @@
                                                                                     izz="${m/12 * (x**2 + y**2)}"/>
         </inertial>
     </xacro:macro>
+    
+        <!-- Cylinder -->
     <xacro:macro name="cylinder_inertia" params="m r h o_xyz o_rpy">
         <inertial>
             <mass value="${m}"/>

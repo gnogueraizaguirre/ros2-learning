@@ -7,6 +7,8 @@
     <let    name="rviz_config_path"
         value="$(find-pkg-share my_robot_description)/rviz/my_robot_urdf.rviz"/>
     
+    <let    name="gazebo_config_path"
+        value="$(find-pkg-share my_robot_description)/config/gazebo_bridge.yaml"/>
 
         <!-- Robot State Publisher -->
     <node pkg="robot_state_publisher" exec="robot_state_publisher">
@@ -20,8 +22,11 @@
         <arg name="gz_args" value="-r empty.sdf"/> 
     </include>
     <node pkg="ros_gz_sim" exec="create" args="-topic robot_description"/>
+    <node pkg="ros_gz_bridge" exec="parameter_bridge">
+        <param name="config_file" value="$(var gazebo_config_path)"/>
+    </node>
 
         <!-- Rviz Stuff -->
-    <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/>
+    <!-- <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/> -->
     <node pkg="rviz2" exec="rviz2" output="screen" args="-d $(var rviz_config_path)"/>
 </launch>
