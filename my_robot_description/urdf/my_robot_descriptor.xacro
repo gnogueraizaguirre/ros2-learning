@@ -168,11 +168,9 @@
         <xacro:box_inertia m="0.1" x="0.03" y="0.3" z="0.03" 
                             o_xyz="0 0 0.015" o_rpy="0 0 0"/>
     </link>
-    <joint name="tower_sensor_joint" type="revolute">
+    <joint name="tower_sensor_joint" type="fixed">
         <parent link="tower_higher_link"/>
         <child link="sensor_link"/>
         <origin xyz="0 0 ${tower_height}" rpy="0 0 0"/>
-        <axis xyz="0 0 1"/>
-        <limit lower="${-pi / 2}" upper="${pi / 2}" effort="100" velocity="100"/>
     </joint>
 </robot>
