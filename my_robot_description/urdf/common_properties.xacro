@@ -14,6 +14,10 @@
         <color rgba="0.3 0.3 0.3 1"/>
     </material>
 
+    <material name="red">
+        <color rgba="1 0 0 0.8"/>
+    </material>
+
         <!-- Robot Properties -->
     <xacro:property name="base_length" value="0.6"/>
     <xacro:property name="base_width" value="0.4"/>
