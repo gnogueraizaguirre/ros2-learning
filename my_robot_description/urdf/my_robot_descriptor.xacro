@@ -166,7 +166,7 @@
     <link name="sensor_link">
         <visual>
             <geometry>
-                <box size="${sensor_link_length} ${sensor_link_width} ${sensor_link_height}"/>
+                <box size="${tower_width * 2} ${sensor_link_width} ${sensor_link_height}"/>
             </geometry>
             <origin xyz="0 0 0.015" rpy="0 0 0"/>
             <material name="gray"/>
