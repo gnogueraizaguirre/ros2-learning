@@ -27,3 +27,27 @@
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "gz.msgs.Image"
   direction: GZ_TO_ROS
+
+- ros_topic_name: "/cmd_pos/joint_0/cmd_x"
+  gz_topic_name: "/arm/cmd_pos_0_x"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/cmd_pos/joint_0/cmd_y"
+  gz_topic_name: "/arm/cmd_pos_0_y"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/cmd_pos/joint_1/cmd_x"
+  gz_topic_name: "/arm/cmd_pos_1_x"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/cmd_pos/joint_1/cmd_y"
+  gz_topic_name: "/arm/cmd_pos_1_y"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ

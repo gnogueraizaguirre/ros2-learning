@@ -18,6 +18,13 @@
         <color rgba="1 0 0 0.8"/>
     </material>
 
+    <material name="orange">
+        <color rgba="1 0.6 0 1"/>
+    </material>
+
+    <material name="yellow">
+        <color rgba="1 1 0 1"/>
+    </material>
 
         <!-- Macros for Inertia -->
         <!-- Box -->

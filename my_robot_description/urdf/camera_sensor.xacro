@@ -5,7 +5,6 @@
     <xacro:property name="camera_width" value="0.03"/>
     <xacro:property name="camera_height" value="0.03"/>
 
-
     <link name="camera_link">
         <visual>
             <geometry>
@@ -43,7 +42,6 @@
 
             <!-- This also changes in OpenCV -->
             <frame_id>camera_link</frame_id>
-
 
             <camera>
                 <horizontal_fov>1.3962634</horizontal_fov>

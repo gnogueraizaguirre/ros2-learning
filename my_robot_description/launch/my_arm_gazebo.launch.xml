@@ -1,0 +1,39 @@
+<launch>
+
+        <!-- Paths -->
+    <let    name="urdf_path"
+            value="$(find-pkg-share my_robot_description)/urdf/my_arm.urdf.xacro"/>
+    
+    <let    name="rviz_config_path"
+        value="$(find-pkg-share my_robot_description)/rviz/my_arm_urdf.rviz"/>
+    
+    <let    name="gazebo_config_path"
+        value="$(find-pkg-share my_robot_description)/config/my_arm_gazebo_bridge.yaml"/>
+
+    <let    name="warehouse_world_path"
+        value="$(find-pkg-share my_robot_description)/worlds/warehouse_world.sdf"/>  
+
+        <!-- Robot State Publisher -->
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param  name="robot_description"
+                value="$(command 'xacro $(var urdf_path)')" />
+        <param name="use_sim_time" value="true" />
+    </node>
+
+        <!-- This is the Gazebo Launch sequence-->
+    <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+        <!-- Idk why these params go this way -->
+        <arg name="gz_args" value="$(var warehouse_world_path) -r"/> 
+    </include>
+    <node pkg="ros_gz_sim" exec="create" args="-topic robot_description"/>
+    <node pkg="ros_gz_bridge" exec="parameter_bridge">
+        <param name="config_file" value="$(var gazebo_config_path)"/>
+    </node>
+
+        <!-- Rviz Stuff -->
+    <!-- <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/> -->
+    <node pkg="rviz2" exec="rviz2" output="screen"
+      args="-d $(var rviz_config_path)">
+    <param name="use_sim_time" value="true" />
+    </node>
+</launch>

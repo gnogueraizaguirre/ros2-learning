@@ -4,4 +4,11 @@
     <xacro:include filename="my_robot_descriptor.xacro"/>
     <xacro:include filename="my_robot_gazebo.xacro"/>
     <xacro:include filename="camera_sensor.xacro"/>
+    <xacro:include filename="my_arm_descriptor.xacro"/>
+
+    <joint name="robot_arm_base_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="arm_base_link"/>
+        <origin xyz="-${base_length / 4} 0 ${base_height}" rpy="0 0 0"/>
+    </joint>
 </robot>

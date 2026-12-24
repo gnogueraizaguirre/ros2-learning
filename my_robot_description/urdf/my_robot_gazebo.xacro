@@ -1,30 +1,74 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-        <!-- No friction for the caster wheel -->
-    <gazebo reference="caster_link">
-        <mu1 value="0.1"/>
-        <mu2 value="0.1"/>
-    </gazebo>
+    <!-- No friction for the caster wheel -->
+        <gazebo reference="caster_link">
+            <mu1 value="0.1"/>
+            <mu2 value="0.1"/>
+        </gazebo>
 
-    <gazebo>
-        <plugin  filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
-            <left_joint>base_wheel_left_joint</left_joint>
-            <right_joint>base_wheel_right_joint</right_joint>
-            <wheel_separation>${base_width + wheel_width}</wheel_separation>
-            <wheel_radius>${wheel_radius}</wheel_radius>
-            <frame_id>odom</frame_id>
-            <child_frame_id>base_footprint</child_frame_id>
-        </plugin>
-    </gazebo>
+    <!-- Joint State Publisher -->
+        <gazebo>
+            <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+                <!-- Mobile base -->
+                <joint_name>base_wheel_left_joint</joint_name>
+                <joint_name>base_wheel_right_joint</joint_name>
+                <joint_name>tower_lower_higher_joint</joint_name>
+                <joint_name>tower_sensor_joint</joint_name>
+                <joint_name>base_caster_joint</joint_name>
 
-    <gazebo>
-        <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
-            <joint_name>base_wheel_left_joint</joint_name>
-            <joint_name>base_wheel_right_joint</joint_name>
-            <joint_name>tower_lower_higher_joint</joint_name>
-            <joint_name>tower_sensor_joint</joint_name>
-            <joint_name>base_caster_joint</joint_name>
-        </plugin>
-    </gazebo>
+                <!-- Arm -->
+                <joint_name>arm_base_forearm_x_joint</joint_name>
+                <joint_name>arm_base_forearm_y_joint</joint_name>
+                <joint_name>arm_forearm_hand_x_joint</joint_name>
+                <joint_name>arm_forearm_hand_y_joint</joint_name>
+            </plugin>
+        </gazebo>
+
+    <!-- Diff Drive Plugin for Movement -->
+        <gazebo>
+            <plugin  filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+                <left_joint>base_wheel_left_joint</left_joint>
+                <right_joint>base_wheel_right_joint</right_joint>
+                <wheel_separation>${base_width + wheel_width}</wheel_separation>
+                <wheel_radius>${wheel_radius}</wheel_radius>
+                <frame_id>odom</frame_id>
+                <child_frame_id>base_footprint</child_frame_id>
+            </plugin>
+        </gazebo>
+
+    <!-- Joint Position Command for controlling the arm -->
+        <!-- Joint 0 -->
+            <gazebo>
+                <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+                    <joint_name>arm_base_forearm_x_joint</joint_name>
+                    <p_gain>5.0</p_gain>
+                    <topic>/arm/cmd_pos_0_x</topic>
+                </plugin>
+            </gazebo>
+
+            <gazebo>
+                <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+                    <joint_name>arm_base_forearm_y_joint</joint_name>
+                    <p_gain>5.0</p_gain>
+                    <topic>/arm/cmd_pos_0_y</topic>
+                </plugin>
+            </gazebo>
+
+        <!-- Joint 1 -->
+            <gazebo>
+                <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+                    <joint_name>arm_forearm_hand_x_joint</joint_name>
+                    <p_gain>3.0</p_gain>
+                    <topic>/arm/cmd_pos_1_x</topic>
+                </plugin>
+            </gazebo>
+
+            <gazebo>
+                <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+                    <joint_name>arm_forearm_hand_y_joint</joint_name>
+                    <p_gain>3.0</p_gain>
+                    <topic>/arm/cmd_pos_1_y</topic>
+                </plugin>
+            </gazebo>
 </robot>

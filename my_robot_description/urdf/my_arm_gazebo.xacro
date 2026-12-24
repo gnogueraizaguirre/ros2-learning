@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <gazebo>
+        <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+            <joint_name>arm_base_forearm_x_joint</joint_name>
+            <joint_name>arm_base_forearm_y_joint</joint_name>
+            <joint_name>arm_forearm_hand_x_joint</joint_name>
+            <joint_name>arm_forearm_hand_y_joint</joint_name>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>arm_base_forearm_x_joint</joint_name>
+            <p_gain>5.0</p_gain>
+            <topic>/arm/cmd_pos_0_x</topic>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>arm_base_forearm_y_joint</joint_name>
+            <p_gain>5.0</p_gain>
+            <topic>/arm/cmd_pos_0_y</topic>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>arm_forearm_hand_x_joint</joint_name>
+            <p_gain>3.0</p_gain>
+            <topic>/arm/cmd_pos_1_x</topic>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>arm_forearm_hand_y_joint</joint_name>
+            <p_gain>3.0</p_gain>
+            <topic>/arm/cmd_pos_1_y</topic>
+        </plugin>
+    </gazebo>
+</robot>
